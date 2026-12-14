@@ -1,7 +1,7 @@
 # 发布到 GitHub Pages。
-# 默认连到这个 Supabase 项目。仓库 Settings → Secrets and variables → Actions → Variables
-# 里如果填了同名变量，会改用变量的值。
-# 这里的是 publishable 公钥，可以出现在网页里。不要改成 sb_secret。
+# 未设置变量时默认使用浏览器演示模式（demo）。
+# 需要连接 Supabase 时，在仓库 Settings → Secrets and variables → Actions → Variables
+# 里设置 VITE_SUPABASE_URL 和 VITE_SUPABASE_ANON_KEY（只填 publishable 公钥，不要填 sb_secret）。
 
 name: Deploy to GitHub Pages
 
@@ -40,8 +40,8 @@ jobs:
 
       - name: Build
         env:
-          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || 'https://qagblyaizbnaltbvzatq.supabase.co' }}
-          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY || 'sb_publishable_R9I1fVkCzsSalkdPk9b8vg_XjbpTOFc' }}
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
         run: npm run build
 
       - name: Setup Pages
